@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Коворкинг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+        .brand span {
+            color: white;
+        }
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .menu a:hover,
+        .menu a.active {
+            color: #38bdf8;
+        }
+        .banner {
+            background: #0f172a;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .banner h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .banner h1 span {
+            color: #38bdf8;
+        }
+        .banner p {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+        .button {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #7dd3fc;
+        }
+        .block {
+            padding: 40px 0;
+        }
+        .block h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #0f172a;
+        }
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            flex: 1 1 180px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        .card p {
+            color: #475569;
+            font-size: 14px;
+        }
+        .cards-tariffs {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card-tariff {
+            background: white;
+            padding: 25px;
+            flex: 1 1 220px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card-tariff:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .card-tariff .price {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #0f172a;
+        }
+        .card-tariff ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .card-tariff li {
+            padding: 6px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 14px;
+        }
+        .card-tariff li:last-child {
+            border-bottom: none;
+        }
+        .button-sm {
+            display: inline-block;
+            background: #0f172a;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .button-sm:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .offices {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .office {
+            background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+            width: 280px;
+            height: 180px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: bold;
+        }
+
+        .form {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .form .button {
+            width: 100%;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        .cards-team {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .card-team {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            width: 200px;
+        }
+        .card-team .avatar {
+            width: 80px;
+            height: 80px;
+            background: #38bdf8;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .contacts-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            flex: 1 1 300px;
+        }
+        .contact-info p {
+            margin: 10px 0;
+        }
+        .contact-info .icon {
+            font-weight: bold;
+            color: #0f172a;
+            margin-right: 8px;
+        }
+        .map {
+            background: #cbd5e1;
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 18px;
+        }
+
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 25px 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+       @media (min-width: 768px) {
+    body {
+        background-color: #f4f4f4;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+    }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap header">
+        <div class="brand">Ko<span>ver</span></div>
+        <div class="menu">
+            <a data-page="main" class="active">Главная</a>
+            <a data-page="about">О нас</a>
+            <a data-page="tariffs">Тарифы</a>
+            <a data-page="contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<div id="page-main" class="page active">
+    <section class="banner">
+        <div class="wrap">
+            <h1>Коворкинг для <span>IT</span> специалистов</h1>
+            <p>Рабочее место, быстрый интернет и профессиональное сообщество</p>
+            <button onclick="scrollToBooking()" class="button">Забронировать</button>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <h2>Преимущества</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>1 Гбит/с</h3>
+                    <p>Выделенный канал</p>
+                </div>
+                <div class="card">
+                    <h3>3 монитора</h3>
+                    <p>На каждом месте</p>
+                </div>
+                <div class="card">
+                    <h3>Комьюнити</h3>
+                    <p>Митапы и хакатоны</p>
+                </div>
+                <div class="card">
+                    <h3>Кофе</h3>
+                    <p>Безлимитно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+            <h2>Наши офисы</h2>
+            <div class="offices">
+                <div class="office"> </div>
+                <div class="office"> </div>
+                <div class="office"> </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" style="padding-top: 0;" id="bookingBlock">
+        <div class="wrap">
+            <h2>Забронировать</h2>
+            <div class="form">
+                <div class="form-row">
+                    <input type="text" placeholder="ФИО">
+                    <input type="tel" placeholder="Ваш телефон">
+                </div>
+                <div class="form-row">
+                    <select>
+                        <option>Тариф</option>
+                        <option>Гостевой</option>
+                        <option>Разработчик</option>
+                        <option>Команда</option>
+                    </select>
+                    <button class="button" onclick="alert('Спасибо! Ваша заявка принята.')">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="page-about" class="page">
+    <section class="block">
+        <div class="wrap">
+            <h2>О нас</h2>
+            <div class="about-text">
+                <p><strong>Kover</strong> — это современный коворкинг, созданный специально для IT-специалистов, разработчиков и цифровых команд.</p>
+                <p>Мы открылись в 2042 году и за это время стали домом для более чем 4242 профессионалов. Наша миссия — создать идеальные условия для продуктивной работы, обмена опытом и профессионального роста.</p>
+                <p>В Kover вы найдёте не просто рабочее место, а настоящее сообщество единомышленников. Мы регулярно проводим митапы, воркшопы и хакатоны, приглашаем экспертов из ведущих IT-компаний.</p>
+                <p>Наша команда всегда готова помочь и поддержать — от технических вопросов до организации мероприятий.</p>
+            </div>
+
+            <h3 style="text-align: center; margin: 40px 0 20px;">Наша команда</h3>
+            <div class="cards-team">
+                <div class="card-team">
+                    <div class="avatar">И</div>
+                    <h4>Иван</h4>
+                    <p style="color: #475569; font-size: 14px;">Основатель</p>
+                </div>
+                <div class="card-team">
+                    <div class="avatar">И</div>
+                    <h4>Иван</h4>
+                    <p style="color: #475569; font-size: 14px;">Менеджер</p>
+                </div>
+                <div class="card-team">
+                    <div class="avatar">И</div>
+                    <h4>Иван</h4>
+                    <p style="color: #475569; font-size: 14px;">Технический директор</p>
+                </div>
+                <div class="card-team">
+                    <div class="avatar">И</div>
+                    <h4>Иван</h4>
+                    <p style="color: #475569; font-size: 14px;">HR-специалист</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="page-tariffs" class="page">
+    <section class="block">
+        <div class="wrap">
+            <h2>Наши тарифы</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #475569;">Выберите подходящий формат работы</p>
+            <div class="cards-tariffs">
+                <div class="card-tariff">
+                    <h3>Гостевой</h3>
+                    <div class="price">500 ₽</div>
+                    <p>за час</p>
+                    <ul>
+                        <li>Стол и стул</li>
+                        <li>Wi-Fi до 100 Мбит</li>
+                        <li>Чай / вода</li>
+                    </ul>
+                    <button class="button-sm" onclick="goToMainAndBook()">Выбрать</button>
+                </div>
+                <div class="card-tariff" style="border: 2px solid #38bdf8;">
+                    <h3>Разработчик</h3>
+                    <div class="price">15 000 ₽</div>
+                    <p>в месяц</p>
+                    <ul>
+                        <li>Собственный стол</li>
+                        <li>Гигабитный интернет</li>
+                        <li>Два монитора</li>
+                        <li>Доступ 24/7</li>
+                    </ul>
+                    <button class="button-sm" onclick="goToMainAndBook()">Выбрать</button>
+                </div>
+                <div class="card-tariff">
+                    <h3>Команда</h3>
+                    <div class="price">35 000 ₽</div>
+                    <p>в месяц</p>
+                    <ul>
+                        <li>Отдельный кабинет</li>
+                        <li>До 5 человек</li>
+                        <li>Проектор / доска</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <button class="button-sm" onclick="goToMainAndBook()">Выбрать</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="color: #475569;">Нужен индивидуальный тариф?</p>
+                <button class="button" onclick="switchPage('contacts')" style="margin-top: 10px;">Свяжитесь с нами</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="page-contacts" class="page">
+    <section class="block">
+        <div class="wrap">
+            <h2>Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    <p><span class="icon">📍</span> Москва, ул. Программистов, 42</p>
+                    <p><span class="icon">📞</span> +7 (999) 123-45-67</p>
+                    <p><span class="icon">✉️</span> hello@kover.ru</p>
+                    <p><span class="icon">🕐</span> Пн-Пт: 9:00 — 22:00<br>Сб-Вс: 10:00 — 20:00</p>
+                    <br>
+                    <h4>Мы в соцсетях</h4>
+                    <p>
+                        <a href="#" style="color: #38bdf8; text-decoration: none; margin-right: 10px;">Telegram</a>
+                        <a href="#" style="color: #38bdf8; text-decoration: none; margin-right: 10px;">ВКонтакте</a>
+                        <a href="#" style="color: #38bdf8; text-decoration: none;">YouTube</a>
+                    </p>
+                </div>
+                <div class="contact-info">
+                    <h3>Как нас найти</h3>
+                    <div class="map">
+                     Карта здесь
+                    </div>
+                    <p style="margin-top: 15px; font-size: 14px; color: #475569;">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="wrap">
+        <p>Москва, ул. Программистов, 42</p>
+        <p>+7 (999) 123-45-67 | hello@kover.ru</p>
+        <p style="margin-top: 10px; font-size: 13px;">2026  Kover</p>
+    </div>
+</footer>
+
+<script>
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        const targetPage = document.getElementById('page-' + pageId);
+        if (targetPage) {
+            targetPage.classList.add('active');
+        }
+        
+        document.querySelectorAll('.menu a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.menu a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const pageId = this.getAttribute('data-page');
+            if (pageId) {
+                switchPage(pageId);
+            }
+        });
+    });
+
+    function scrollToBooking() {
+        const bookingBlock = document.getElementById('bookingBlock');
+        if (bookingBlock) {
+            switchPage('main');
+            setTimeout(() => {
+                bookingBlock.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 300);
+        }
+    }
+
+    function goToMainAndBook() {
+        scrollToBooking();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        switchPage('main');
+    });
+</script>
+
+</body>
+</html>
